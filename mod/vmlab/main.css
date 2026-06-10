@@ -1,0 +1,153 @@
+    #winbox-1 .wb-body{
+        background-color: #e0e0e0;
+    }
+    .dev1{
+        display:block;
+    }
+
+#winbox-2 .wb-body{
+    background-color: #b3b3b3;
+}
+#winbox-1 .wb-body{
+    background-color: white;
+}
+
+.wb-min{
+    display: none !important;
+}
+
+.wb-custom {
+    background-image: url(pix/stop.svg);
+    background-size: 25px auto;
+}
+
+/*============ INSTANCE CSS START============*/
+.instance {
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 400px;
+        margin-bottom: 10px;
+        white-space: nowrap;
+    }
+
+    .instance-name {
+        flex-grow: 1;
+        margin-right: 10px;
+    }
+    
+    .control-icon {
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+        margin-top:10px;
+    }
+    .yellow-box {
+        width: 100px;
+        height: 37px;
+        background-color: #f6ab2a;
+        border: 1px solid #f6ab2a;
+        border-radius: 5px;
+        padding-top: 6px;
+        text-align: center;
+        color: white;
+        font-weight: 500;
+     }     
+     #icon_start{
+        display: none;
+     }
+
+     #icon_stop{
+        display: none;
+     }
+     /*============ INSTANCE CSS END============*/
+
+
+/* CSS for the loader */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.5); /* semi-transparent white background */
+  z-index: 9999;
+}
+
+.overlay .d-flex {
+  height: 100%;
+  align-items: center;
+}
+
+.spinner-grow {
+  width: 3rem;
+  height: 3rem;
+  z-index: 20;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* transform: translate(-50%, -50%); */
+}
+
+
+.disabled {
+    pointer-events: none; /* Prevent clicks */
+    opacity: 0.5; /* Reduce opacity to indicate disabled state */
+}
+
+
+    .loader {
+    width: 20px;
+    height: 20px;
+    border: 5px solid #FFF;
+    border-bottom-color: #FF3D00;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    }
+    @keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    } 
+
+
+/*=========Show progress bar CSS============*/
+   #progress-container {
+    width: 100%;
+    background-color: #f3f3f3;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+#progress-bar {
+    height: 30px;
+    width: 0%;
+    background-color: #4caf50;
+    text-align: center;
+    line-height: 30px;
+    color: white;
+    margin-top: -6px;
+}
+
+
+.progress-bar{
+    background: #0f6cbf !important;
+}
+
+.progress{
+    margin-left: 25% !important;
+}
+
+/*=========Show progress bar CSS END============*/
+

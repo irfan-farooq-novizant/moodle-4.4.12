@@ -1,0 +1,211 @@
+body {
+    background: #f5f5f7;
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+th {
+    color: black !important;
+}
+
+.required {
+    color: red;
+}
+
+/* Main wrapper */
+.lp-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 15px 60px;
+}
+
+/* Title */
+.lp-title {
+    font-weight: 700;
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+}
+
+/* Filter card */
+.lp-filter-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 28px 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    margin-bottom: 24px;
+}
+
+/* Layout for rows */
+.lp-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -15px;
+    margin-right: -15px;
+    column-gap: 30px;          /* space between columns */
+}
+
+/* Individual field wrapper */
+.lp-form-group {
+    padding: 0 15px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+}
+
+/* Field width – narrower dropdowns */
+.lp-field {
+    flex: 0 0 320px;           /* fixed-ish width, not full 50% */
+    max-width: 320px;
+}
+
+/* Labels */
+.lp-filter-card label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #111827;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Inputs/selects */
+.lp-input {
+    width: 100%;
+    border-radius: 0.25rem;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid #ced4da;
+    font-size: 0.95rem;
+    height: 38px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+}
+
+.lp-input:focus {
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, .25);
+}
+
+/* Actions (Search / Reset) */
+.lp-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 15px 0;
+}
+
+/* Buttons */
+.lp-btn {
+    border-radius: 999px;
+    padding: 0.45rem 1.35rem;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lp-btn-primary {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+.lp-btn-primary:hover {
+    background-color: #111827;
+    border-color: #111827;
+}
+
+.lp-btn-secondary {
+    background-color: #f3f4f6;
+    border-color: #d1d5db;
+    color: #111827;
+}
+
+.lp-btn-secondary:hover {
+    background-color: #e5e7eb;
+}
+
+/* Loader */
+#loader {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+#loader img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+/* Table wrapper */
+.lp-table-wrapper {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 18px 24px 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Table */
+.lp-table {
+    width: 100%;
+    border-collapse: collapse;    /* keep borders joined */
+    margin-bottom: 0;
+    box-sizing: border-box;
+}
+
+/* Header cells – more padding, auto layout, no “touching” look */
+.lp-table thead th {
+    background: #f3f4f6;
+    border: 1px solid #dee2e6;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    padding: 10px 14px;          /* more padding between headings */
+    text-align: left;
+    font-weight: 500;
+}
+
+/* Body cells */
+.lp-table tbody td {
+    font-size: 0.8rem;
+    vertical-align: middle;
+    padding: 9px 14px;           /* match header padding */
+    border: 1px solid #dee2e6;
+    word-break: break-word;
+}
+
+/* Mobile tweaks */
+@media (max-width: 767.98px) {
+    .lp-filter-card {
+        padding: 18px 16px 14px;
+    }
+
+    .lp-form-row {
+        margin-left: -8px;
+        margin-right: -8px;
+        column-gap: 0;
+    }
+
+    .lp-form-group {
+        padding: 0 8px;
+    }
+
+    .lp-field {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .lp-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+
+
+.lp-download-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+    border-radius: 10px !important;
+}

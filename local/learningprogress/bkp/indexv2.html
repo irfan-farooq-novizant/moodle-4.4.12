@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Learning Path Completion</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h2>Learning Path Completion Dashboard</h2>
+
+        <!-- Form to filter learning paths -->
+        <form id="filterForm" style="padding-top:5%">
+            <div class="form-group">
+                <label for="modality_name">Modality Name:</label>
+<!--                <input type="text" class="form-control" id="modality_name" name="modality_name">
+ --> 
+
+    <select id="modality_name" name="modality_name">
+        <option value="">Loading modalities...</option> <!-- Placeholder while loading -->
+    </select>
+           </div>
+
+            <div class="form-group">
+                <label for="system_config_name">System Config Name:</label>
+                <input type="text" class="form-control" id="system_config_name" name="system_config_name">
+            </div>
+
+            <div class="form-group">
+                <label for="role_name">Role Name:</label>
+                <input type="text" class="form-control" id="role_name" name="role_name">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+<!-- AJAX Script to Populate Modality Dropdown -->
+<script>
+$(document).ready(function() {
+    // Perform an AJAX request to get_modalities.php
+    $.ajax({
+        url: 'get_modalities.php',
+        type: 'GET',
+        dataType: 'json',
+        success: function(response) {
+            // Clear the dropdown before populating
+            $('#modality_name').empty();
+            $('#modality_name').append('<option value="">Select Modality</option>');
+            
+            // Loop through the response and append each modality to the dropdown
+            $.each(response, function(index, modality) {
+                $('#modality_name').append('<option value="' + modality.name + '">' + modality.name + '</option>');
+            });
+        },
+        error: function() {
+            // Handle errors
+            $('#modality_name').empty();
+            $('#modality_name').append('<option value="">Error loading modalities</option>');
+        }
+    });
+});
+</script>
+
+        <br>
+
+        <!-- Table to display results -->
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Modality Name</th>
+                    <th>System Config Name</th>
+                    <th>System General Name</th>
+                    <th>Role</th>
+                    <th>Learning Path</th>
+                    <th>Assigned On</th>
+                    <th>CE</th>
+                    <th>Completed Percentage</th>
+                </tr>
+            </thead>
+            <tbody id="resultsTableBody">
+                <!-- Results will be injected here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Handle form submission
+        $('#filterForm').submit(function(event) {
+            event.preventDefault();
+
+            // Fetch form data
+            var formData = {
+                modality_name: $('#modality_name').val(),
+                system_config_name: $('#system_config_name').val(),
+                role_name: $('#role_name').val()
+            };
+
+            // Send an AJAX request to fetch learning path data
+            $.ajax({
+                url: 'get_learning_path_datav2.php', // Make sure this path is correct
+                type: 'POST',
+                data: formData,
+                dataType: 'json',
+                success: function(response) {
+                    // Clear previous results
+                    $('#resultsTableBody').empty();
+
+                    // Loop through the response and populate the table
+                    $.each(response, function(index, row) {
+                        $('#resultsTableBody').append('<tr>' +
+                            '<td>' + row.modality_name + '</td>' +
+                            '<td>' + row.system_config_name + '</td>' +
+                            '<td>' + row.system_general_name + '</td>' +
+                            '<td>' + row.role + '</td>' +
+                            '<td>' + row.learning_path + '</td>' +
+                            '<td>' + row.assigned_on + '</td>' +
+                            '<td>' + row.ce + '</td>' +
+                            '<td>' + row.completed_percentage + '%</td>' +
+                        '</tr>');
+                    });
+                },
+                error: function() {
+                    alert('An error occurred while fetching the data.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
